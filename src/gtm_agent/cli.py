@@ -5,6 +5,7 @@ import json
 import sqlite3
 from pathlib import Path
 
+from .decision import import_decision, show_decision
 from .entities import export_data, reconcile, sync_entities
 from .qualification import qualify
 from .research import import_research, show_research
@@ -70,6 +71,12 @@ def main(argv=None):
     scoring.add_argument("--mention")
     scoring.add_argument("--review", type=Path)
     scoring.set_defaults(run=qualify)
+    decision_input = commands.add_parser("import-decision", help="Import reviewed public positions and entry points")
+    decision_input.add_argument("input", type=Path)
+    decision_input.set_defaults(run=import_decision)
+    decision = commands.add_parser("decision", help="Map likely decision functions, with evidence")
+    decision.add_argument("enterprise_id")
+    decision.set_defaults(run=show_decision)
     args = parser.parse_args(argv)
     try:
         with open_database(args.db, args.kind) as connection:
