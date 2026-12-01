@@ -1,0 +1,13 @@
+# 数据字典
+
+| 数据 | 职责 |
+| --- | --- |
+| leads | 渠道、原始记录标识、标题、链接、预算、日期、研究状态 |
+| enterprises | 统一企业 ID、标准名称、信用代码与身份复核状态 |
+| tender_projects | 来源平台、项目编号、公告类型、金额、发布日期 |
+| enterprise_relationships | 证据支持的企业关系。公告角色使用独立关联 |
+| evidence | 来源、事实或推断、观察时间和记录标识 |
+| research_reports、decision_roles、business_contacts | 研究、职务、官方商务入口 |
+| outreach_events、cost_events | 审批、实际沟通记录及运营成本 |
+
+字段以各阶段 SQLite 表和 CLI 输入规范为准。
