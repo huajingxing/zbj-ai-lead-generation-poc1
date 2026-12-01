@@ -6,3 +6,5 @@
 | --- | --- | --- |
 | S01 Prospect Discovery | 人工来源导入、去重、关键词检索 | [操作说明](../.agents/skills/zbj-prospect-discovery/SKILL.md) |
 | S07 Tender Discovery | 公告摘录解析、角色、金额、分类和检索 | [操作说明](../.agents/skills/tender-discovery/SKILL.md) |
+| S02 Company Research | 证据导入、角色档案、缺口 | [操作说明](../.agents/skills/gtm-company-research/SKILL.md) |
+| S08 Enterprise Intelligence | 企业关系与授权资料映射 | [操作说明](../.agents/skills/enterprise-intelligence/SKILL.md) |

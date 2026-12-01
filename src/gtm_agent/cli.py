@@ -6,6 +6,7 @@ import sqlite3
 from pathlib import Path
 
 from .entities import export_data, reconcile, sync_entities
+from .research import import_research, show_research
 from .records import read_jsonl, search
 from .storage import open_database, save_lead
 from .tender import import_tender, load_keywords
@@ -56,6 +57,13 @@ def main(argv=None):
     identity.add_argument("input", type=Path)
     identity.set_defaults(run=reconcile)
     commands.add_parser("export", help="Export normalized data and evidence as JSON").set_defaults(run=export_data)
+    research_input = commands.add_parser("import-research", help="Import reviewed research and relationships")
+    research_input.add_argument("input", type=Path)
+    research_input.add_argument("--format", choices=["manual", "qichacha"], default="manual")
+    research_input.set_defaults(run=import_research)
+    research = commands.add_parser("research", help="Show a source-backed organization dossier")
+    research.add_argument("enterprise_id")
+    research.set_defaults(run=show_research)
     args = parser.parse_args(argv)
     try:
         with open_database(args.db, args.kind) as connection:

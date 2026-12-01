@@ -29,3 +29,9 @@ python -m gtm_agent.cli --db data/poc-synthetic.sqlite --kind synthetic search -
 运行 `sync-entities` 或 `export` 从两渠道提取企业角色。导出 JSON 含 `leads`、公告、企业、角色和证据。通过 PowerShell 的 `Out-File -Encoding utf8` 保存到受控的 `data/` 子目录。
 
 `reconcile <JSONL>` 用于有证据的关联。每行有 `kind`、`mention_ids`、`enterprise_name`、`source_url`，以及 `credit_code` 或来源域名下的 `registry_id`。真实记录要求 `usage_verified`。同名只提供比对线索，跨源统一需要人工核实并给出证据。
+
+## 企业研究
+
+`import-research <JSONL>` 每行字段为 `kind`、`enterprise_id`、`field`、`value`、`claim_type`、`source_url`。可填写 `industry`、`location`、`established`、`status`、`organization_type`、`business_scope`、`main_business`、`website`、`products`、`customers`、`direction`、`ai_signal`、`needs`、`risk` 或 `delivery_signal`。事实用 `fact`，推断用 `inference`，缺失字段在档案中显示。企业关系为 `field=relationship`，提供 `target_id`、关系类型作为 `value` 以及可选 `relation_value`。
+
+`research <enterprise_id>` 输出证据、公告角色和缺口。`import-research --format qichacha <JSONL>` 使用公司已授权并审核的业务字段导出，输入为 `kind`、`enterprise_id`、`source_url` 和 `data`，其中 `data` 支持 `industry`、`registered_location`、`business_scope`、`status`、`established`、`website`。

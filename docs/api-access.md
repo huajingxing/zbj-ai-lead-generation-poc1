@@ -10,3 +10,5 @@
 | 企查查其他能力 | 官方目录列有企业查询、投资和股权图谱。关联企业、高管、联系方式的具体授权、费率、存储与商用范围待逐项核实 | 未授权，未调用 |
 
 [猪八戒开放平台](https://open.zbj.com/) · [猪八戒 API 目录](https://open.zbj.com/api/apiIndex) · [企查查 API 目录](https://openapi.qcc.com/dataApi) · [企查查工商详情](https://openapi.qcc.com/dataApi/735)
+
+企查查适配器接受经过授权并整理的业务资料文件。公开资料可进入相同研究工作流。开通条件及购买流程以平台为准。[企查查购买指南](https://openapi.qcc.com/services/pre/guide)

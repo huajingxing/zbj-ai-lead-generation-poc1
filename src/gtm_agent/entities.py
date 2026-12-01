@@ -169,7 +169,7 @@ def export_data(connection, args):
         "enterprise_relationships", "evidence", "identity_evidence",
     )
     known_tables = {row[0] for row in connection.execute("SELECT name FROM sqlite_schema WHERE type='table'")}
-    extra = ("research_reports", "decision_roles", "business_contacts", "cost_events")
+    extra = ("research_findings", "decision_roles", "business_contacts", "cost_events")
     tables += tuple(table for table in extra if table in known_tables)
     return {
         "kind": args.kind,
