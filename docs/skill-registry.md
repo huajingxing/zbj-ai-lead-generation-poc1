@@ -10,3 +10,4 @@
 | S08 Enterprise Intelligence | 企业关系与授权资料映射 | [操作说明](../.agents/skills/enterprise-intelligence/SKILL.md) |
 | S03 Lead Qualification | 证据维度、100 分区间、人工复核 | [操作说明](../.agents/skills/gtm-lead-qualification/SKILL.md) |
 | S09 Decision Maker Mapping | 公开职务、功能推断、官方入口 | [操作说明](../.agents/skills/decision-maker-mapping/SKILL.md) |
+| S04 Solution Generator | 角色化试点和待审核草稿 | [操作说明](../.agents/skills/gtm-solution-generator/SKILL.md) |

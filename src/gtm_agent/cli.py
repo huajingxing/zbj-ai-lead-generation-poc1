@@ -10,6 +10,7 @@ from .entities import export_data, reconcile, sync_entities
 from .qualification import qualify
 from .research import import_research, show_research
 from .records import read_jsonl, search
+from .solution import generate_solution
 from .storage import open_database, save_lead
 from .tender import import_tender, load_keywords
 from .zbj import parse_zbj
@@ -77,6 +78,11 @@ def main(argv=None):
     decision = commands.add_parser("decision", help="Map likely decision functions, with evidence")
     decision.add_argument("enterprise_id")
     decision.set_defaults(run=show_decision)
+    solution = commands.add_parser("solution", help="Draft a sourced solution for human review")
+    solution.add_argument("lead_id", type=int)
+    solution.add_argument("--mention")
+    solution.add_argument("--review", type=Path)
+    solution.set_defaults(run=generate_solution)
     args = parser.parse_args(argv)
     try:
         with open_database(args.db, args.kind) as connection:

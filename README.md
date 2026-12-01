@@ -43,3 +43,7 @@ python -m gtm_agent.cli --db data/poc-synthetic.sqlite --kind synthetic search -
 ## 决策岗位和官方入口
 
 `import-decision <JSONL>` 每行提供 `kind`、`enterprise_id`、`source_url` 与 `position`，或提供同一官方域名下的 `official_url` 和 `purpose`（`business_inquiry`、`procurement_inquiry` 或 `public_information`）。`decision <enterprise_id>` 输出已核对岗位、可能的决策功能、来源和未知项。
+
+## 商务方案
+
+`solution <lead_id> [--mention <mention_id>] [--review <JSON>]` 复用筛选和档案，输出公开依据、试点选项、待确认项及待审核草稿。历史采购与中标方使用各自措辞。
