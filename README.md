@@ -35,3 +35,7 @@ python -m gtm_agent.cli --db data/poc-synthetic.sqlite --kind synthetic search -
 `import-research <JSONL>` 每行字段为 `kind`、`enterprise_id`、`field`、`value`、`claim_type`、`source_url`。可填写 `industry`、`location`、`established`、`status`、`organization_type`、`business_scope`、`main_business`、`website`、`products`、`customers`、`direction`、`ai_signal`、`needs`、`risk` 或 `delivery_signal`。事实用 `fact`，推断用 `inference`，缺失字段在档案中显示。企业关系为 `field=relationship`，提供 `target_id`、关系类型作为 `value` 以及可选 `relation_value`。
 
 `research <enterprise_id>` 输出证据、公告角色和缺口。`import-research --format qichacha <JSONL>` 使用公司已授权并审核的业务字段导出，输入为 `kind`、`enterprise_id`、`source_url` 和 `data`，其中 `data` 支持 `industry`、`registered_location`、`business_scope`、`status`、`established`、`website`。
+
+## 线索筛选
+
+`qualify <lead_id> [--mention <mention_id>] [--review <JSON>]` 输出四类服务关键词、六项依据、百分制区间和缺口。缺失维度保留未知，证据完整时才给单一分值。人工复核 JSON 提供 `kind` 和 `dimensions`，按 `business_fit`、`need`、`budget`、`urgency`、`feasibility`、`commercial_value` 填写 `points`、`reason`、`source_url` 和 `claim_type`。中标方可另填 `awardee_classification`，附 `classification`、`reason` 和 `source_url`。

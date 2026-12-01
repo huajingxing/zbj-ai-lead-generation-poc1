@@ -6,6 +6,7 @@ import sqlite3
 from pathlib import Path
 
 from .entities import export_data, reconcile, sync_entities
+from .qualification import qualify
 from .research import import_research, show_research
 from .records import read_jsonl, search
 from .storage import open_database, save_lead
@@ -64,6 +65,11 @@ def main(argv=None):
     research = commands.add_parser("research", help="Show a source-backed organization dossier")
     research.add_argument("enterprise_id")
     research.set_defaults(run=show_research)
+    scoring = commands.add_parser("qualify", help="Score evidence on six dimensions")
+    scoring.add_argument("lead_id", type=int)
+    scoring.add_argument("--mention")
+    scoring.add_argument("--review", type=Path)
+    scoring.set_defaults(run=qualify)
     args = parser.parse_args(argv)
     try:
         with open_database(args.db, args.kind) as connection:
