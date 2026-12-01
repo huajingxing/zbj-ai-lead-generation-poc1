@@ -49,7 +49,7 @@ def review_drafts(connection, args):
             raise ValueError("Review requires a known lead ID")
         mention = row.get("mention_id")
         if mention is not None and not connection.execute(
-            "SELECT 1 FROM lead_enterprises WHERE lead_id=? AND mention_id=?", (lead, mention)
+            "SELECT 1 FROM lead_enterprises WHERE lead_id=? AND mention_id=? AND is_current=1", (lead, mention)
         ).fetchone():
             raise ValueError("Mention must belong to this lead")
         channel = required(row, "channel")

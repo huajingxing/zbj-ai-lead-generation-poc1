@@ -92,7 +92,7 @@ def dossier(connection, kind, identity):
         "SELECT * FROM research_findings WHERE enterprise_id = ? ORDER BY field, finding_id", (identity,)
     )]
     notices = [dict(row) for row in connection.execute(
-        """SELECT m.role, l.lead_id, l.title, l.url, l.source, l.published_at, t.notice_type
+        """SELECT m.role, l.lead_id, l.title, l.url, l.source, l.published_at, t.notice_type, m.is_current
         FROM lead_enterprises m JOIN leads l USING (lead_id)
         LEFT JOIN tender_projects t USING (lead_id)
         WHERE m.enterprise_id = ? ORDER BY l.lead_id, m.role""", (identity,)

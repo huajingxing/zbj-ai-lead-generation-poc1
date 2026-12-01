@@ -102,11 +102,11 @@ def show_metrics(connection, args):
             count(DISTINCT CASE WHEN f.finding_id IS NOT NULL THEN m.enterprise_id END) AS researched_entities
             FROM lead_enterprises m JOIN leads l USING (lead_id)
             LEFT JOIN research_findings f ON f.enterprise_id=m.enterprise_id AND f.claim_type='fact'
-            WHERE l.source=?""", (channel,)
+            WHERE l.source=? AND m.is_current=1""", (channel,)
         ).fetchone()
         by_role = connection.execute(
             """SELECT role, count(DISTINCT enterprise_id) FROM lead_enterprises
-            JOIN leads USING (lead_id) WHERE source=? GROUP BY role""", (channel,)
+            JOIN leads USING (lead_id) WHERE source=? AND is_current=1 GROUP BY role""", (channel,)
         ).fetchall()
         events = connection.execute(
             """SELECT count(DISTINCT CASE WHEN e.event_type='sent' THEN a.approval_id END) AS sent,

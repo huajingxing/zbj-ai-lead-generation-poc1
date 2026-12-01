@@ -46,3 +46,14 @@ class EntityTests(unittest.TestCase):
         self.assertEqual(credit_code("000000000000000000"), "000000000000000000")
         with self.assertRaises(ValueError):
             credit_code("000000000000000001")
+
+    def test_corrected_awardee_is_retained_as_historical(self):
+        sync_entities(self.db, self.args)
+        self.db.execute(
+            "UPDATE tender_parties SET name=? WHERE role='awardee' AND name=?",
+            ("更正公司", "示例乙教育有限公司"),
+        )
+        self.assertEqual(sync_entities(self.db, self.args)["mentions"], 7)
+        roles = export_data(self.db, self.args)["lead_enterprises"]
+        actual = {row["source_name"]: row["is_current"] for row in roles if row["role"] == "awardee"}
+        self.assertEqual(actual, {"示例乙教育有限公司": 0, "更正公司": 1, "示例丙技术有限公司": 1})

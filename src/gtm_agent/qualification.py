@@ -63,7 +63,7 @@ def qualify(connection, args):
     mention = None
     if args.mention:
         mention = connection.execute(
-            "SELECT * FROM lead_enterprises WHERE mention_id = ? AND lead_id = ?",
+            "SELECT * FROM lead_enterprises WHERE mention_id = ? AND lead_id = ? AND is_current=1",
             (args.mention, args.lead_id),
         ).fetchone()
         if mention is None:

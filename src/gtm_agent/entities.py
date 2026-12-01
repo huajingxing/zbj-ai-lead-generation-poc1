@@ -27,7 +27,8 @@ _SCHEMA = (
         lead_id INTEGER NOT NULL REFERENCES leads(lead_id),
         role TEXT NOT NULL CHECK (role IN ('employer', 'purchaser', 'awardee', 'agency')),
         source_name TEXT NOT NULL,
-        enterprise_id TEXT NOT NULL REFERENCES enterprises(enterprise_id)
+        enterprise_id TEXT NOT NULL REFERENCES enterprises(enterprise_id),
+        is_current INTEGER NOT NULL DEFAULT 1 CHECK (is_current IN (0, 1))
     )""",
     """CREATE TABLE IF NOT EXISTS identity_evidence (
         mention_id TEXT NOT NULL REFERENCES lead_enterprises(mention_id),
@@ -74,6 +75,11 @@ def ensure_entity_schema(connection):
     ensure_tender_schema(connection)
     for statement in _SCHEMA:
         connection.execute(statement)
+    columns = {row["name"] for row in connection.execute("PRAGMA table_info(lead_enterprises)")}
+    if "is_current" not in columns:
+        connection.execute(
+            "ALTER TABLE lead_enterprises ADD COLUMN is_current INTEGER NOT NULL DEFAULT 1 CHECK (is_current IN (0, 1))"
+        )
 
 
 def source_mentions(connection):
@@ -92,6 +98,7 @@ def source_mentions(connection):
 
 def sync_entities(connection, args):
     ensure_entity_schema(connection)
+    current_ids = set()
     for row in source_mentions(connection):
         key = normalize_name(row["name"])
         if not key:
@@ -103,14 +110,20 @@ def sync_entities(connection, args):
             VALUES (?, ?, ?, ?, NULL, 'provisional', NULL, ?)""",
             (entity_id, row["name"], key, identity, now()),
         )
+        mention_id = stable_id("mention", str(row["lead_id"]), row["role"], key)
+        current_ids.add(mention_id)
         connection.execute(
-            """INSERT INTO lead_enterprises VALUES (?, ?, ?, ?, ?)
-            ON CONFLICT (mention_id) DO UPDATE SET source_name=excluded.source_name""",
-            (stable_id("mention", str(row["lead_id"]), row["role"], key),
+            """INSERT INTO lead_enterprises (mention_id, lead_id, role, source_name, enterprise_id) VALUES (?, ?, ?, ?, ?)
+            ON CONFLICT (mention_id) DO UPDATE SET source_name=excluded.source_name, is_current=1""",
+            (mention_id,
              row["lead_id"], row["role"], row["name"], entity_id),
         )
-    count = connection.execute("SELECT count(*) FROM lead_enterprises").fetchone()[0]
-    return {"kind": args.kind, "mentions": count}
+    persisted = connection.execute("SELECT mention_id FROM lead_enterprises WHERE is_current=1").fetchall()
+    connection.executemany(
+        "UPDATE lead_enterprises SET is_current=0 WHERE mention_id=?",
+        ((row[0],) for row in persisted if row[0] not in current_ids),
+    )
+    return {"kind": args.kind, "mentions": len(current_ids)}
 
 
 def reconcile(connection, args):
@@ -143,7 +156,7 @@ def reconcile(connection, args):
         for mention_id in dict.fromkeys(identifiers):
             current = connection.execute(
                 """SELECT e.enterprise_id, e.identity_status FROM lead_enterprises m
-                JOIN enterprises e USING (enterprise_id) WHERE m.mention_id = ?""",
+                JOIN enterprises e USING (enterprise_id) WHERE m.mention_id = ? AND m.is_current=1""",
                 (mention_id,),
             ).fetchone()
             if current is None:
