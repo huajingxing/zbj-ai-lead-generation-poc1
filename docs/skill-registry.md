@@ -12,3 +12,4 @@
 | S09 Decision Maker Mapping | 公开职务、功能推断、官方入口 | [操作说明](../.agents/skills/decision-maker-mapping/SKILL.md) |
 | S04 Solution Generator | 角色化试点和待审核草稿 | [操作说明](../.agents/skills/gtm-solution-generator/SKILL.md) |
 | S05 Human Approved Outreach | 人工审批、已发生事件与回复记录 | [操作说明](../.agents/skills/gtm-human-approved-outreach/SKILL.md) |
+| S06 Lead Operations | 状态、渠道统计和成本事件 | [操作说明](../.agents/skills/gtm-lead-operations/SKILL.md) |

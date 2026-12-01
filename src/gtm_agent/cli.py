@@ -5,6 +5,7 @@ import json
 import sqlite3
 from pathlib import Path
 
+from .operations import import_costs, show_metrics
 from .decision import import_decision, show_decision
 from .entities import export_data, reconcile, sync_entities
 from .outreach import record_outreach, review_drafts, show_history
@@ -91,6 +92,10 @@ def main(argv=None):
     history = commands.add_parser("outreach-history", help="Show local approvals and outreach events")
     history.add_argument("lead_id", type=int)
     history.set_defaults(run=show_history)
+    cost = commands.add_parser("import-costs", help="Record actual or unknown costs")
+    cost.add_argument("input", type=Path)
+    cost.set_defaults(run=import_costs)
+    commands.add_parser("metrics", help="Show channel volume, outcomes and recorded costs").set_defaults(run=show_metrics)
     args = parser.parse_args(argv)
     try:
         with open_database(args.db, args.kind) as connection:

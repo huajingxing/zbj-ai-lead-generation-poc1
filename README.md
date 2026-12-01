@@ -53,3 +53,7 @@ python -m gtm_agent.cli --db data/poc-synthetic.sqlite --kind synthetic search -
 `review-drafts <JSONL>` 每行填写 `kind`、`lead_id`、`channel`、`body`、`decision`（`approved` 或 `rejected`）、`reviewer`，可填 `mention_id`。支持 `platform_inbox`、`official_business_form` 和 `official_business_email`。
 
 `record-outreach <JSONL>` 每行填写 `kind`、`approval_id`、`channel`、`event_type`（`sent` 或 `reply`）、`operator`、`occurred_at`（含时区）、`content`、`human_confirmed: true`，可填 `next_action`。命令只处理人工已确认的事件。用 `outreach-history <lead_id>` 在本地核对。
+
+## 成本和渠道统计
+
+`import-costs <JSONL>` 每行填写 `kind`、`run_id`、`channel`（`zbj`、`tender`、`shared`），可填 `model`、`input_tokens`、`output_tokens`、人民币 `model_cost`、`api_cost`、`platform_cost` 及 `labor_minutes`。缺失数据用 `null`。用 `metrics` 汇总渠道和角色，包括有效记录中的已发送及已回复、成本已知值与缺失事件。共享费用单列。
