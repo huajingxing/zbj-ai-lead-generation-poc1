@@ -1,3 +1,7 @@
 # Skill 登记
 
-职责沿用 [S01—S06 复用盘点](../reports/project-upgrade/skill-reuse-analysis.md)。本次提交时九项都处于需求阶段，随 CLI 入口逐个登记实现和测试。
+职责沿用 [S01—S06 复用盘点](../reports/project-upgrade/skill-reuse-analysis.md)。未列入下表的职责按 V2.0 任务书保留。
+
+| Skill | 状态 | 入口 |
+| --- | --- | --- |
+| S01 Prospect Discovery | 人工来源导入、去重、关键词检索 | [操作说明](../.agents/skills/zbj-prospect-discovery/SKILL.md) |
