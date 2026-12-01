@@ -47,3 +47,9 @@ python -m gtm_agent.cli --db data/poc-synthetic.sqlite --kind synthetic search -
 ## 商务方案
 
 `solution <lead_id> [--mention <mention_id>] [--review <JSON>]` 复用筛选和档案，输出公开依据、试点选项、待确认项及待审核草稿。历史采购与中标方使用各自措辞。
+
+## 审批与触达记录
+
+`review-drafts <JSONL>` 每行填写 `kind`、`lead_id`、`channel`、`body`、`decision`（`approved` 或 `rejected`）、`reviewer`，可填 `mention_id`。支持 `platform_inbox`、`official_business_form` 和 `official_business_email`。
+
+`record-outreach <JSONL>` 每行填写 `kind`、`approval_id`、`channel`、`event_type`（`sent` 或 `reply`）、`operator`、`occurred_at`（含时区）、`content`、`human_confirmed: true`，可填 `next_action`。命令只处理人工已确认的事件。用 `outreach-history <lead_id>` 在本地核对。

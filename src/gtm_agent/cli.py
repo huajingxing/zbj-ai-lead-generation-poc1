@@ -7,6 +7,7 @@ from pathlib import Path
 
 from .decision import import_decision, show_decision
 from .entities import export_data, reconcile, sync_entities
+from .outreach import record_outreach, review_drafts, show_history
 from .qualification import qualify
 from .research import import_research, show_research
 from .records import read_jsonl, search
@@ -83,6 +84,13 @@ def main(argv=None):
     solution.add_argument("--mention")
     solution.add_argument("--review", type=Path)
     solution.set_defaults(run=generate_solution)
+    for command, handler in (("review-drafts", review_drafts), ("record-outreach", record_outreach)):
+        entry = commands.add_parser(command)
+        entry.add_argument("input", type=Path)
+        entry.set_defaults(run=handler)
+    history = commands.add_parser("outreach-history", help="Show local approvals and outreach events")
+    history.add_argument("lead_id", type=int)
+    history.set_defaults(run=show_history)
     args = parser.parse_args(argv)
     try:
         with open_database(args.db, args.kind) as connection:
