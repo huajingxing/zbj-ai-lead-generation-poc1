@@ -10,3 +10,5 @@
 | 企业官网与企查查 | 企业官网人工核对。企查查授权待确认 | 人工整理有证据的企业字段 |
 
 [猪八戒需求大厅](https://m.zbj.com/xq/aizntfw/) · [猪八戒服务协议](https://rule.zbj.com/ruleshow-0?pid=2) · [中国政府采购网](https://www.ccgp.gov.cn/) · [全国公共资源交易平台](https://www.ggzy.gov.cn/) · [盐田区公示](https://www.yantian.gov.cn/ytjyj/gkmlpt/content/12/12863/post_12863177.html) · [中国招标投标公共服务平台](https://www.cebpubservice.com/)
+
+真实联调另验证常州市政府采购网公开招标、松江区和苏州工业园区公开成交页面。公告查询和电子投标是不同入口，POC 只核对公告。见 [POC 来源索引](../reports/poc/final-poc-report.md)。

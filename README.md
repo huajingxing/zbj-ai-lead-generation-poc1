@@ -57,3 +57,5 @@ python -m gtm_agent.cli --db data/poc-synthetic.sqlite --kind synthetic search -
 ## 成本和渠道统计
 
 `import-costs <JSONL>` 每行填写 `kind`、`run_id`、`channel`（`zbj`、`tender`、`shared`），可填 `model`、`input_tokens`、`output_tokens`、人民币 `model_cost`、`api_cost`、`platform_cost` 及 `labor_minutes`。缺失数据用 `null`。用 `metrics` 汇总渠道和角色，包括有效记录中的已发送及已回复、成本已知值与缺失事件。共享费用单列。
+
+[首轮 POC 验收报告](reports/poc/final-poc-report.md) 记录真实样本规模、测试结果、权限和成本。真实材料由执行环境保存在本地 `data/observed/`。

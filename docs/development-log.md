@@ -81,3 +81,10 @@
 - 根据实际验证覆盖的公开组织名称补充招投标管理中心的岗位映射。审批测试使用稳定的历史时间。
 - `python -m unittest discover -s tests -v` 共 22 项通过。用于公告更正的提交 `7cd9e98fb995c8e4ba35ec12d515fca35cca728d` 已通过 GitHub API 发布并核对。
 - 下一模块为真实验证报告与交付文件索引。
+
+## 2026-12-01 · 首轮 POC 验收报告
+
+- 新增 [POC 验收报告](../reports/poc/final-poc-report.md)，更新 README、来源登记和 POC 验收页。
+- `python -m unittest discover -s tests -v` 共 22 项通过。真实样本 6 条，机构 8 个，研究档案 4 份，生成 6 份待审草稿。SQLite 完整性与外键检查通过。
+- 外部数据 API 和平台费用为 0 元，Token、模型账单和人工耗时未知。真实审批、触达和回复为零。
+- 跨渠道回归 `903cd94d0533fbda09b9419ca36a5704cb670f76` 已发布。下一项外部验证由有权人员完成渠道授权和草稿审核后开始。
