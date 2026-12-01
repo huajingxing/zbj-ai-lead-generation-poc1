@@ -38,6 +38,7 @@ class DecisionTests(unittest.TestCase):
 
     def test_unknown_role_or_private_field(self):
         self.assertEqual(mapped_role("模拟职位"), "unknown")
+        self.assertEqual(mapped_role("招投标管理中心"), "procurement_contact")
         self.path.write_text(json.dumps({
             "kind": "synthetic", "enterprise_id": self.entity, "position": "技术总监",
             "source_url": "https://example.gov.cn/example", "person_name": "example",

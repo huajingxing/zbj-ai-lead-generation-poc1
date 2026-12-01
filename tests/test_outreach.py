@@ -21,7 +21,7 @@ class OutreachTests(unittest.TestCase):
         self.review = {"lead_id": lead_id, "channel": "platform_inbox", "body": "模拟草稿",
                        "decision": "approved", "reviewer": "test"}
         self.event = {"event_type": "sent", "channel": "platform_inbox", "content": "模拟草稿",
-                      "operator": "test", "human_confirmed": True, "occurred_at": "2026-11-20T10:00:00+08:00"}
+                      "operator": "test", "human_confirmed": True, "occurred_at": "2020-11-20T10:00:00+08:00"}
 
     def put(self, row):
         self.path.write_text(json.dumps({"kind": "synthetic", **row}), encoding="utf-8")

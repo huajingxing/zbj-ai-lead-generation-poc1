@@ -74,3 +74,10 @@
 - 为 `lead_enterprises` 添加兼容迁移和当前状态，保留更正前的关系。当前筛选、审核和指标排除历史角色。
 - 更新数据字典并回归公告更正。`python -m unittest discover -s tests -v` 共 20 项通过。
 - S06 已发布于 `4eca442416d64272843b08edf574c3dd2bf93ab9`。下一模块为公开数据和全链路验收。
+
+## 2026-12-01 · 跨渠道回归验收
+
+- 新增从 CLI 复导、筛选、生成稿件、统计和 SQLite 完整性检查的 synthetic 回归。坏批次整体回滚。
+- 根据实际验证覆盖的公开组织名称补充招投标管理中心的岗位映射。审批测试使用稳定的历史时间。
+- `python -m unittest discover -s tests -v` 共 22 项通过。用于公告更正的提交 `7cd9e98fb995c8e4ba35ec12d515fca35cca728d` 已通过 GitHub API 发布并核对。
+- 下一模块为真实验证报告与交付文件索引。

@@ -13,7 +13,7 @@ _ROLES = {
     "budget_owner_candidate": ("CEO", "董事长", "总经理", "企业负责人"),
     "business_initiator": ("市场总监", "营销负责人", "品牌负责人", "销售总监", "销售负责人",
                            "商务负责人", "渠道负责人", "教师培训部"),
-    "procurement_contact": ("采购负责人", "采购部"),
+    "procurement_contact": ("采购负责人", "采购部", "招投标管理中心"),
     "implementation_owner": ("项目负责人", "项目管理负责人", "运营总监", "数字化转型负责人"),
 }
 _SCHEMA = (
