@@ -26,3 +26,9 @@
 - 复用 S01 的 CLI、SQLite、金额与日期解析和输入验证。新增官方公告摘录解析、可配置关键词、公告去重、项目分组、多中标单位和独立公告角色。
 - 更新 README、数据字典、Skill 登记并新增 synthetic 招标和中标样本。`python -m unittest discover -s tests -v` 共 7 项通过。真实公告正文抽样已可读，实际解析联调单独记录。
 - 未调用采购 API。S01 上一提交已发布于 `33f35c1fa839c330bce6daeffb0828b3ae5418ae`。下一模块为企业统一 ID 与数据导出。
+
+## 2026-12-01 · 企业身份和统一导出
+
+- 新增企业、来源提及、身份核实证据和企业关系表。复用两渠道商机、公告角色和证据；同名跨源记录保留为待核实，支持有证据的统一 ID。
+- 增加 `sync-entities`、`reconcile` 与 `export`，更新 README 和数据字典。`python -m unittest discover -s tests -v` 共 9 项通过。
+- S07 已发布于 `69b20152a7c2d376bcbdb5dc838034112af470ad`。下一模块为企业研究。

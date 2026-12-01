@@ -5,6 +5,7 @@ import json
 import sqlite3
 from pathlib import Path
 
+from .entities import export_data, reconcile, sync_entities
 from .records import read_jsonl, search
 from .storage import open_database, save_lead
 from .tender import import_tender, load_keywords
@@ -50,6 +51,11 @@ def main(argv=None):
     leads.add_argument("--source", choices=["zbj", "tender"])
     leads.add_argument("--keyword-file", type=Path)
     leads.set_defaults(run=search_leads)
+    commands.add_parser("sync-entities", help="Resolve source-scoped organization mentions").set_defaults(run=sync_entities)
+    identity = commands.add_parser("reconcile", help="Link reviewed organization mentions")
+    identity.add_argument("input", type=Path)
+    identity.set_defaults(run=reconcile)
+    commands.add_parser("export", help="Export normalized data and evidence as JSON").set_defaults(run=export_data)
     args = parser.parse_args(argv)
     try:
         with open_database(args.db, args.kind) as connection:

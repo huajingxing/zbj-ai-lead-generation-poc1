@@ -23,3 +23,9 @@ python -m gtm_agent.cli --db data/poc-synthetic.sqlite --kind synthetic search -
 ```
 
 每行填写 `kind`、`url`、`title`、`notice_type`（`tender` 或 `award`）与 `excerpt`，可加 `description`、`province`、`city`。摘录每行是一个批准的中文字段和冒号分隔的值，参见 synthetic 示例。每家中标企业一行。支持手工转录官方表格，并保留公告链接。真实数据需要 `usage_verified`。关键词文件使用简单 YAML 字符串列表。
+
+## 统一企业与导出
+
+运行 `sync-entities` 或 `export` 从两渠道提取企业角色。导出 JSON 含 `leads`、公告、企业、角色和证据。通过 PowerShell 的 `Out-File -Encoding utf8` 保存到受控的 `data/` 子目录。
+
+`reconcile <JSONL>` 用于有证据的关联。每行有 `kind`、`mention_ids`、`enterprise_name`、`source_url`，以及 `credit_code` 或来源域名下的 `registry_id`。真实记录要求 `usage_verified`。同名只提供比对线索，跨源统一需要人工核实并给出证据。
