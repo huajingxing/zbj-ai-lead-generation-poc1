@@ -7,6 +7,7 @@ from pathlib import Path
 
 from .records import read_jsonl, search
 from .storage import open_database, save_lead
+from .tender import import_tender, load_keywords
 from .zbj import parse_zbj
 
 
@@ -23,12 +24,13 @@ def import_zbj(connection, args):
 
 
 def search_leads(connection, args):
+    keywords = [*args.keyword, *load_keywords(args.keyword_file)]
     rows = connection.execute(
         """SELECT * FROM leads WHERE (? IS NULL OR source = ?)
         ORDER BY published_at DESC, lead_id""",
         (args.source, args.source),
     )
-    return {"kind": args.kind, "leads": list(search(map(dict, rows), args.keyword))}
+    return {"kind": args.kind, "leads": list(search(map(dict, rows), keywords))}
 
 
 def main(argv=None):
@@ -39,9 +41,14 @@ def main(argv=None):
     zbj = commands.add_parser("import-zbj", help="Import reviewed ZBJ demand records")
     zbj.add_argument("input", type=Path)
     zbj.set_defaults(run=import_zbj)
+    tender = commands.add_parser("import-tender", help="Import reviewed procurement notices")
+    tender.add_argument("input", type=Path)
+    tender.add_argument("--keyword-file", type=Path)
+    tender.set_defaults(run=import_tender)
     leads = commands.add_parser("search", help="Search local titles and descriptions")
     leads.add_argument("--keyword", action="append", default=[])
-    leads.add_argument("--source", choices=["zbj"])
+    leads.add_argument("--source", choices=["zbj", "tender"])
+    leads.add_argument("--keyword-file", type=Path)
     leads.set_defaults(run=search_leads)
     args = parser.parse_args(argv)
     try:

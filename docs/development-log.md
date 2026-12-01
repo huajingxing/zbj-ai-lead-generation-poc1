@@ -20,3 +20,9 @@
 - 增加 Python CLI、猪八戒需求导入、预算日期解析、SQLite 去重和来源留存。保留 V2.0 S01 职责，通过平台允许的人工方式整理项目。
 - 更新 README 与 Skill 登记，增加 synthetic 示例。运行 `python -m unittest discover -s tests -v`，4 项通过。已人工浏览真实详情，实际导入抽样在 POC 联调记录。
 - 批量搜索 API 未调用。上一架构里程碑已发布于 `dbb53d956f4131f0ff93d5eb6c11e387fc42c3f5`。下一模块为 S07 官方公告导入。
+
+## 2026-12-01 · S07 招投标发现与解析
+
+- 复用 S01 的 CLI、SQLite、金额与日期解析和输入验证。新增官方公告摘录解析、可配置关键词、公告去重、项目分组、多中标单位和独立公告角色。
+- 更新 README、数据字典、Skill 登记并新增 synthetic 招标和中标样本。`python -m unittest discover -s tests -v` 共 7 项通过。真实公告正文抽样已可读，实际解析联调单独记录。
+- 未调用采购 API。S01 上一提交已发布于 `33f35c1fa839c330bce6daeffb0828b3ae5418ae`。下一模块为企业统一 ID 与数据导出。

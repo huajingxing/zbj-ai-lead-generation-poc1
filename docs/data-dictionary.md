@@ -11,3 +11,5 @@
 | outreach_events、cost_events | 审批、实际沟通记录及运营成本 |
 
 字段以各阶段 SQLite 表和 CLI 输入规范为准。
+
+S07 将每个公告作为独立商机，按规范 URL 生成渠道记录号。同平台、同采购单位、同项目编号的不同公告共享 `project_group`。缺少标识时保留空值。项目角色放在 `tender_parties`，支持多家中标单位。成交金额与预算各自存储。
